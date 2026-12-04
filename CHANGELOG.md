@@ -6,6 +6,11 @@ what that means in practice for this project.
 
 ## [Unreleased]
 
+### Changed
+- `fastapi` 0.165.0 → 0.165.1 -- patch release, Swagger UI multi-file
+  upload fix plus translation updates only. `starlette` stays at the
+  already-installed 1.8.0.
+
 ## [0.8.7] - 2026-11-20
 
 ### Changed
