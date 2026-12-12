@@ -4,9 +4,9 @@ name: PR Agent
 # description, a review, and code-improvement suggestions on every PR, and
 # supports on-demand commands as PR comments too (/review, /improve, /ask,
 # etc.). Uses Anthropic Claude via LiteLLM: add an ANTHROPIC_API_KEY repo
-# secret (Settings -> Secrets and variables -> Actions) - PR-Agent's config
-# system reads double-underscore env vars as nested settings (SECTION__KEY),
-# so ANTHROPIC__KEY below maps to its internal "anthropic.key" setting.
+# secret (Settings -> Secrets and variables -> Actions) - this is read
+# directly by name (confirmed from the tool's own preflight check, which
+# names this exact env var when it's missing).
 #
 # Auto-approval is intentionally never enabled here - these three settings
 # only ever post suggestions/comments, they don't gate merging anything.
@@ -30,7 +30,7 @@ jobs:
         uses: docker://pragent/pr-agent:github_action
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          ANTHROPIC__KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           CONFIG__MODEL: anthropic/claude-sonnet-5-5
           CONFIG__FALLBACK_MODELS: '["anthropic/claude-haiku-5-5"]'
           GITHUB_ACTION_CONFIG__AUTO_REVIEW: "true"
