@@ -10,6 +10,12 @@ name: PR Agent
 #
 # Auto-approval is intentionally never enabled here - these three settings
 # only ever post suggestions/comments, they don't gate merging anything.
+#
+# Skipped for Dependabot's own PRs: GitHub never exposes regular Actions
+# secrets to a workflow run triggered by Dependabot (a deliberate security
+# boundary, not a config mistake -- ANTHROPIC_API_KEY would need to be
+# duplicated into the separate Dependabot secrets store otherwise), and a
+# routine dependency bump doesn't need an AI description/review anyway.
 
 on:
   pull_request:
@@ -25,6 +31,7 @@ permissions:
 jobs:
   pr_agent:
     runs-on: ubuntu-latest
+    if: github.actor != 'dependabot[bot]'
     steps:
       - name: PR Agent
         uses: docker://pragent/pr-agent:github_action
